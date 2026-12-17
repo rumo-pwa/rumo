@@ -1,7 +1,6 @@
-// Configuração do Google (é pública por natureza; protege-a restringindo-a ao teu domínio no Google Cloud).
-// Preenche depois de criares o projeto (ver LEIA-ME.md).
+// Configuração do Google (é pública por natureza; está restringida ao domínio rumo-pwa.github.io no Google Cloud).
 self.RUMO_CONFIG = {
-  googleClientId: '',   // ex.: 1234567890-abc123.apps.googleusercontent.com
-  googleApiKey: '',     // chave de API (só para o Google Picker), restrita ao teu domínio
-  googleAppId: '',      // número do projeto (Project number)
+  googleClientId: '452043665399-ps3ulj6fa5p14hp81mqlu44ioc178pvi.apps.googleusercontent.com',
+  googleApiKey: 'AIzaSyCqrO22ye2uZ086MbIsTeNwcW26OfVk3rM',   // só Google Picker API, só rumo-pwa.github.io
+  googleAppId: '452043665399',                               // número do projeto
 };
