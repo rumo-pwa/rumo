@@ -132,6 +132,23 @@ async def main():
         await page.click('.cell:has-text("5") >> nth=0')
         await page.wait_for_selector('.dayhead')
         ok('Quarta' in await page.inner_text('.dayhead h1'), 'tocar num dia abre esse dia')
+        # eventos de outro calendário: lembrete (aniversário) e compromisso
+        import json as _j, tempfile as _t
+        evf = _t.NamedTemporaryFile('w', suffix='.json', delete=False)
+        _j.dump({'app': 'rumo', 'kind': 'eventos', 'eventos': [
+            {'date': '2028-01-05', 'texto': 'Aniversário Ana', 'gid': 'a'},
+            {'date': '2028-01-05', 'texto': 'Consulta dentista', 'inicio': '9h00', 'fim': '10h00', 'gid': 'b'}]}, evf); evf.close()
+        await page.goto(URL + '#dados'); await page.wait_for_selector('#import')
+        async with page.expect_file_chooser() as fc: await page.click('#import')
+        await (await fc.value).set_files(evf.name)
+        await page.click('.modal [data-r="1"]'); await page.wait_for_selector('#toast:has-text("2 adicionados")')
+        await page.goto(URL + '#hoje/2028-01-05'); await page.wait_for_selector('.pill.gift')
+        ok('Aniversário Ana' in await page.inner_text('.pill.gift'), 'aniversário aparece no dia')
+        ok('Consulta dentista' in (await page.text_content('.sched-d') or ''), 'consulta no horário do dia')
+        await page.goto(URL + '#calendario'); await page.wait_for_selector('.grid')
+        await page.click('[data-ym="2028-01"]'); await page.wait_for_selector('.grid .mk.gift')
+        ok('Aniversário Ana' in await page.inner_text('main'), 'aniversário na lista do mês')
+        await page.screenshot(path=f'{SHOTS}/3b-aniversario.png', full_page=True)
         # ---- fase 2: treino ----
         await page.goto(URL + '#hoje'); await page.wait_for_selector('.reg')
         await page.click('.reg'); await page.wait_for_selector('.exf')

@@ -132,12 +132,12 @@ function showBanner(text, btn, onClick) {
 
 
 // Diálogo próprio (em vez de confirm/prompt). Devolve true/false, ou o texto escrito, ou null.
-function ask(text, { ok = 'Continuar', cancel = 'Cancelar', input = null, danger = false } = {}) {
+function ask(text, { ok = 'Continuar', cancel = 'Cancelar', input = null, danger = false, text: isText = false } = {}) {
   return new Promise(resolve => {
     const d = document.createElement('div');
     d.className = 'modal';
     d.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><p>${esc(text).replace(/\n/g, '<br>')}</p>
-      ${input != null ? `<input id="askIn" inputmode="numeric" value="${esc(input)}">` : ''}
+      ${input != null ? `<input id="askIn" ${isText ? '' : 'inputmode="numeric"'} value="${esc(input)}">` : ''}
       <div class="row"><button class="btn" data-r="0">${esc(cancel)}</button><button class="btn ${danger ? 'danger' : 'primary'}" data-r="1">${esc(ok)}</button></div></div>`;
     document.body.appendChild(d);
     const inp = $('#askIn', d);
@@ -270,6 +270,7 @@ function renderHoje(date) {
 
   const pills = [];
   if (r.flags.exame) pills.push(['exam', 'alert', esc(cal.estudo.match(/EXAME[^·]*/)?.[0].trim() || 'Exame')]);
+  for (const l of cal?.lembretes || []) pills.push(['gift', 'gift', esc(l.texto)]);
   if (cal?.notas) pills.push(['note', 'info', esc(cal.notas)]);
   if (r.flags.aulas) pills.push(['plain', 'info', 'Dia de aulas']);
   if (r.flags.livre) pills.push(['plain', 'info', 'Dia livre']);
@@ -455,17 +456,18 @@ function draftRecord(d) {
   const rec = { ...(d.base || {}), date: d.date };
   if (Object.keys(d.override).length) rec.override = { ...d.override };
   if (d.compromissos.length) rec.compromissos = d.compromissos.map(c => ({ ...c }));
+  if (d.lembretes.length) rec.lembretes = d.lembretes.map(c => ({ ...c }));
   return rec;
 }
 
 function openDraft(date) {
   const saved = S.calendarByDate[date] || null;
   const base = saved ? Object.fromEntries(DAY_FIELDS.filter(k => saved[k] != null).map(k => [k, saved[k]])) : {};
-  const d = { date, base, override: { ...(saved?.override || {}) }, compromissos: (saved?.compromissos || []).map(c => ({ ...c })), open: null, evOpen: false };
-  d.savedJSON = JSON.stringify([d.override, d.compromissos]);
+  const d = { date, base, override: { ...(saved?.override || {}) }, compromissos: (saved?.compromissos || []).map(c => ({ ...c })), lembretes: (saved?.lembretes || []).map(c => ({ ...c })), open: null, evOpen: false };
+  d.savedJSON = JSON.stringify([d.override, d.compromissos, d.lembretes]);
   return d;
 }
-const isDirty = (d) => !!d && JSON.stringify([d.override, d.compromissos]) !== d.savedJSON;
+const isDirty = (d) => !!d && JSON.stringify([d.override, d.compromissos, d.lembretes]) !== d.savedJSON;
 
 // Valor de cada categoria: o efetivo e de onde vem.
 function catInfo(k, d, weekly) {
@@ -540,6 +542,9 @@ function renderEditDay(date) {
     <header class="head"><a href="#hoje/${date}" class="back" id="backDay">${icon('left')}${DIAS_LONG[weekdayIdx(date)]}, ${dt.getDate()} de ${MESES_LONG[dt.getMonth()]}</a>
       <h1>Personalizar dia</h1></header>
     <section class="sec"><h2>O teu plano</h2>${cards}</section>
+    <section class="sec"><div class="sec-h"><h2>Lembretes</h2><button class="link" id="lbAdd">Adicionar</button></div>
+      ${d.lembretes.length ? `<ul class="evlist">${d.lembretes.map((c, i) => `<li><span class="t">${icon('gift')}</span><span>${esc(c.texto)}</span><button class="x" data-rmlb="${i}" aria-label="Remover ${esc(c.texto)}">×</button></li>`).join('')}</ul>` : ''}
+    </section>
     <section class="sec"><div class="sec-h"><h2>Compromissos</h2>${d.evOpen ? '' : '<button class="link" id="evAdd">Adicionar</button>'}</div>
       ${evs ? `<ul class="evlist">${evs}</ul>` : ''}
       ${d.evOpen ? `<form class="card" id="evForm">
@@ -551,7 +556,7 @@ function renderEditDay(date) {
     <section class="sec"><div class="sec-h"><h2>O teu dia vai ficar assim</h2><span class="muted">${sc.applicable} tarefas</span></div>
       ${conf.length ? `<p class="warnline">${icon('alert')}${conf.length} bloco${conf.length > 1 ? 's' : ''} riscado${conf.length > 1 ? 's' : ''}</p>` : ''}
       <ul class="sched prev">${preview}</ul></section>
-    ${Object.keys(d.override).length || d.compromissos.length ? '<button class="btn danger" id="resetAll">Repor o dia como no plano</button>' : ''}
+    ${Object.keys(d.override).length || d.compromissos.length || d.lembretes.length ? '<button class="btn danger" id="resetAll">Repor o dia como no plano</button>' : ''}
     ${isDirty(d) ? '<div class="savebar"><button class="btn ghost" id="discard">Cancelar</button><button class="btn primary" id="saveDay">Guardar alterações</button></div>' : ''}
   `, `dia/${date}`);
 
@@ -617,8 +622,8 @@ function renderEditDay(date) {
   $('#saveDay')?.addEventListener('click', async () => {
     if (!isDirty(d)) return;
     const out = draftRecord(d);
-    if (out.override || out.compromissos) out.editadoEm = Date.now();
-    const hasAny = DAY_FIELDS.some(k => out[k] != null) || out.override || out.compromissos;
+    if (out.override || out.compromissos || out.lembretes) out.editadoEm = Date.now();
+    const hasAny = DAY_FIELDS.some(k => out[k] != null) || out.override || out.compromissos || out.lembretes;
     if (hasAny) { await DB.put(S.db, 'calendar', out); S.calendarByDate[date] = out; }
     else { await DB.del(S.db, 'calendar', date); delete S.calendarByDate[date]; }
     S.dayDraft = null;
@@ -626,7 +631,9 @@ function renderEditDay(date) {
     location.hash = `#hoje/${date}`;
   });
   $('#discard')?.addEventListener('click', () => { S.dayDraft = null; location.hash = `#hoje/${date}`; });
-  $('#resetAll')?.addEventListener('click', () => { d.override = {}; d.compromissos = []; d.open = null; rerender(); toast('Tudo como no plano. Guarda para confirmar.'); });
+  view().querySelectorAll('[data-rmlb]').forEach(b => b.onclick = () => { d.lembretes.splice(Number(b.dataset.rmlb), 1); rerender(); });
+  $('#lbAdd')?.addEventListener('click', async () => { const t = await ask('Lembrete para este dia', { ok: 'Adicionar', input: '', text: true }); if (t && t.trim()) { d.lembretes.push({ texto: t.trim().slice(0, 80) }); rerender(); } });
+  $('#resetAll')?.addEventListener('click', () => { d.override = {}; d.compromissos = []; d.lembretes = []; d.open = null; rerender(); toast('Tudo como no plano. Guarda para confirmar.'); });
 }
 
 // Sair do ecrã com alterações por guardar pede confirmação.
@@ -667,6 +674,7 @@ function renderCalendario(ym) {
     const marks = [
       rr.flags.exame && '<i class="mk exam"></i>',
       c && (rr.flags.pokerFolga || rr.flags.semEstudo || rr.flags.livre) && '<i class="mk off"></i>',
+      c?.lembretes?.length && '<i class="mk gift"></i>',
       c?.notas && !rr.flags.exame && '<i class="mk note"></i>',
     ].filter(Boolean).join('');
     const showPct = iso <= today && (rec || c);
@@ -675,7 +683,7 @@ function renderCalendario(ym) {
   }
 
   // Lista do mês: só dias com alguma coisa especial
-  const list = Object.values(S.calendarByDate).filter(c => c.date.startsWith(ym) && (c.notas || /\bEXAME\b/.test(c.estudo || ''))).sort((a, b) => a.date < b.date ? -1 : 1);
+  const list = Object.values(S.calendarByDate).filter(c => c.date.startsWith(ym) && (c.notas || c.lembretes?.length || /\bEXAME\b/.test(c.estudo || ''))).sort((a, b) => a.date < b.date ? -1 : 1);
 
   const prev = new Date(y, m - 2, 1), next = new Date(y, m, 1);
   const ymOf = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
@@ -690,9 +698,9 @@ function renderCalendario(ym) {
       </div>
       <div class="wd">${['S', 'T', 'Q', 'Q', 'S', 'S', 'D'].map(x => `<span>${x}</span>`).join('')}</div>
       <div class="grid">${cells}</div>
-      <p class="key"><i class="mk exam"></i>exame <i class="mk off"></i>folga ou sem estudo <i class="mk note"></i>nota</p>
+      <p class="key"><i class="mk exam"></i>exame <i class="mk off"></i>folga ou sem estudo <i class="mk note"></i>nota <i class="mk gift"></i>aniversário</p>
     </section>
-    ${list.length ? `<section class="sec"><h2>Este mês</h2><ul class="evl">${list.map(c => `<li><a href="#hoje/${c.date}"><span class="d">${fmtDateShort(c.date)}</span><span class="${/\bEXAME\b/.test(c.estudo) ? 'exam' : ''}">${esc(/\bEXAME\b/.test(c.estudo) ? c.estudo.match(/EXAME[^·]*/)[0].trim() + (c.notas ? ' · ' + c.notas : '') : c.notas)}</span></a></li>`).join('')}</ul></section>` : ''}
+    ${list.length ? `<section class="sec"><h2>Este mês</h2><ul class="evl">${list.map(c => `<li><a href="#hoje/${c.date}"><span class="d">${fmtDateShort(c.date)}</span><span class="${/\bEXAME\b/.test(c.estudo || '') ? 'exam' : ''}">${esc([/\bEXAME\b/.test(c.estudo || '') && c.estudo.match(/EXAME[^·]*/)[0].trim(), ...(c.lembretes || []).map(l => l.texto), c.notas].filter(Boolean).join(' · '))}</span></a></li>`).join('')}</ul></section>` : ''}
   `, `calendario/${ym}`);
   view().querySelectorAll('[data-ym]').forEach(b => b.onclick = () => { location.hash = `#calendario/${b.dataset.ym}`; });
 }
@@ -776,6 +784,14 @@ async function doImport(obj) {
   let info;
   try { info = DB.inspectImport(obj, S.db); } catch (e) { return toast(e.message, null, null, 6000); }
   const c = info.counts;
+  if (info.kind === 'eventos') {
+    if (!(await ask(`Juntar ${c.compromissos} compromissos e ${c.lembretes} lembretes ao calendário?\n\nO que já lá estiver não se repete. Antes fica uma cópia local.`, { ok: 'Juntar' }))) return;
+    let r;
+    try { r = await DB.applyImport(S.db, obj, indexedDB); } catch (e) { return toast(`Não importou: ${e.message}`, null, null, 6000); }
+    await loadAll();
+    toast(`${r.added} adicionados${r.dup ? `, ${r.dup} já existiam` : ''}.`);
+    return route();
+  }
   const resumo = [
     c.calendar != null && `${c.calendar} dias de calendário`,
     c.days != null && `${c.days} dias registados`,

@@ -84,4 +84,19 @@ ok(m.compromissos.length === 1, 'compromissos mantêm-se');
 ok(!(await DB.get(r2.db, 'calendar', '2027-12-22')).override, 'dias não editados ficam iguais');
 ok((await DB.get(r2.db, 'days', '2027-12-21')).studyMin === 60, 'checklist e estudo intactos depois da migração');
 ok((await DB.listLocalCopies(idb2)).some(c => c.tipo === 'pre-migracao' && c.dias === 1), 'cópia antes da migração v2');
+// eventos do Google Calendar: compromissos/lembretes, sem duplicar, sobrevivem a reimportar o plano
+const ev = { app: 'rumo', kind: 'eventos', eventos: [
+  { date: '2027-12-22', texto: 'Consulta dentista', inicio: '14h00', fim: '15h00', gid: 'g1' },
+  { date: '2027-12-22', texto: 'Aniversário Rui', gid: 'g2' },
+  { date: '2028-03-01', texto: 'Aniversário Ana', gid: 'g3' } ] };
+let er = await DB.applyImport(r2.db, ev, idb2);
+ok(er.added === 3 && er.dup === 0, 'eventos juntados');
+er = await DB.applyImport(r2.db, ev, idb2);
+ok(er.added === 0 && er.dup === 3, 'reimportar eventos não duplica');
+const d22 = await DB.get(r2.db, 'calendar', '2027-12-22');
+ok(d22.compromissos.length === 1 && d22.lembretes[0].texto === 'Aniversário Rui' && d22.treino === 'Força B', 'compromisso + lembrete sem mexer no plano');
+await DB.applyImport(r2.db, { app: 'rumo', kind: 'plano', stores: { calendar: [{ date: '2027-12-22', acordar: '9h', estudo: 'Y', poker: 'Folga', treino: 'Força C' }] } }, idb2);
+const d22b = await DB.get(r2.db, 'calendar', '2027-12-22');
+ok(d22b.treino === 'Força C' && d22b.lembretes?.length === 1 && d22b.compromissos?.length === 1, 'reimportar plano mantém eventos');
+ok(!!(await DB.get(r2.db, 'calendar', '2028-03-01'))?.lembretes, 'dia fora do plano criado com lembrete');
 process.exit(fails?1:0);

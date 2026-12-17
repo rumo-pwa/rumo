@@ -203,8 +203,34 @@ export async function del(db, store, key) {
 
 // ---------- importar ----------
 
+// Eventos de outro calendário (ex.: Google Calendar): com hora → compromissos; de dia inteiro → lembretes.
+// Ficam como alterações tuas (não mexem no plano) e não se repetem se importares outra vez (gid).
+async function applyEvents(db, obj, info, idb) {
+  await saveLocalCopy(idb, 'pre-importacao', await snapshot(db));
+  const recs = Object.fromEntries((await getAll(db, 'calendar')).map(c => [c.date, c]));
+  let added = 0, dup = 0;
+  for (const e of obj.eventos) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !e.texto) continue;
+    const rec = recs[e.date] || (recs[e.date] = { date: e.date });
+    const key = e.inicio && e.fim ? 'compromissos' : 'lembretes';
+    const list = rec[key] || (rec[key] = []);
+    if (list.some(x => (e.gid && x.gid === e.gid) || (x.texto === e.texto && x.inicio === e.inicio))) { dup++; continue; }
+    list.push(key === 'compromissos' ? { texto: e.texto, inicio: e.inicio, fim: e.fim, gid: e.gid } : { texto: e.texto, gid: e.gid });
+    rec.editadoEm = Date.now(); added++;
+  }
+  const tx = db.transaction('calendar', 'readwrite');
+  for (const r of Object.values(recs)) if (r.editadoEm) tx.objectStore('calendar').put(r);
+  await tx2p(tx);
+  return { ...info, added, dup };
+}
+
 // Valida um ficheiro e diz o que faria, sem mexer em nada.
 export function inspectImport(obj, db) {
+  if (obj && obj.app === 'rumo' && obj.kind === 'eventos') {
+    if (!Array.isArray(obj.eventos)) throw new Error('Ficheiro de eventos inválido.');
+    const comp = obj.eventos.filter(e => e.inicio && e.fim).length;
+    return { kind: 'eventos', stores: ['calendar'], ignored: [], counts: { compromissos: comp, lembretes: obj.eventos.length - comp } };
+  }
   if (!obj || obj.app !== 'rumo' || !obj.stores || typeof obj.stores !== 'object') throw new Error('Este ficheiro não é do Rumo.');
   if (obj.format > BACKUP_FORMAT) throw new Error('Ficheiro de uma versão mais nova da app. Atualiza a app primeiro.');
   if (obj.kind === 'backup' && obj.dbVersion > db.version) throw new Error('Cópia de uma versão mais nova da app. Atualiza a app primeiro.');
@@ -219,6 +245,7 @@ export function inspectImport(obj, db) {
 // Em ambos os casos grava antes uma cópia local de tudo.
 export async function applyImport(db, obj, idb = globalThis.indexedDB) {
   const info = inspectImport(obj, db);
+  if (obj.kind === 'eventos') return applyEvents(db, obj, info, idb);
   await saveLocalCopy(idb, obj.kind === 'backup' ? 'pre-restauro' : 'pre-importacao', await snapshot(db));
   // Ao importar um plano, o valor do plano de cada dia é atualizado, mas as tuas alterações
   // (override) e compromissos desse dia ficam.
@@ -226,7 +253,7 @@ export async function applyImport(db, obj, idb = globalThis.indexedDB) {
   if (obj.kind !== 'backup' && info.stores.includes('calendar')) {
     for (const c of await getAll(db, 'calendar')) {
       const cc = convertEditedDay(c);
-      if (cc.override || cc.compromissos) mine[c.date] = cc;
+      if (cc.override || cc.compromissos || c.lembretes) mine[c.date] = { ...cc, lembretes: c.lembretes };
     }
   }
   info.keptEdited = 0;
@@ -240,7 +267,7 @@ export async function applyImport(db, obj, idb = globalThis.indexedDB) {
       if (s === 'people' && obj.kind !== 'backup' && existingPeople.has(rec.id)) { info.keptPeople = (info.keptPeople || 0) + 1; continue; }
       if (s === 'calendar' && mine[rec.date]) {
         const m = mine[rec.date];
-        rec = { ...rec, ...(m.override ? { override: m.override } : {}), ...(m.compromissos ? { compromissos: m.compromissos } : {}), editadoEm: m.editadoEm };
+        rec = { ...rec, ...(m.override ? { override: m.override } : {}), ...(m.compromissos ? { compromissos: m.compromissos } : {}), ...(m.lembretes ? { lembretes: m.lembretes } : {}), editadoEm: m.editadoEm };
         info.keptEdited++;
       }
       st.put(rec);

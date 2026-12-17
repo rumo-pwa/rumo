@@ -420,3 +420,8 @@ a.btn { text-align: center; text-decoration: none; color: var(--text); }
 .hlabel:focus { outline: none; border-color: var(--green); }
 .navlist a.fut span small, .navlist small.ok { color: var(--green); }
 .navlist small { color: var(--muted); font-weight: 400; }
+
+.pill.gift { background: #2a1430; color: #f3c9ff; font-weight: 600; }
+.pill.gift .i { color: #d78cff; }
+.mk.gift { background: #d78cff; }
+.evlist .t .i { width: 18px; height: 18px; color: #d78cff; vertical-align: -4px; }
