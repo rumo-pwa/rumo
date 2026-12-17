@@ -740,7 +740,7 @@ async function renderDados() {
     const b = $('#seedSite2');
     if (obj && b) { b.hidden = false; b.onclick = () => doImport(obj); }
   }).catch(() => { });
-  $('#persist')?.addEventListener('click', async () => { await refreshPersist(true); renderDados(); });
+  $('#persist')?.addEventListener('click', async () => { await refreshPersist(true); renderDados(); toast(S.persisted ? 'Armazenamento persistente ativo.' : 'O Chrome recusou por agora. Costuma aceitar depois de uns dias a usar a app.', null, null, 5000); });
   view().querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => download(await DB.getLocalCopy(indexedDB, Number(b.dataset.dl)), 'rumo-copia-local'));
   view().querySelectorAll('[data-restore]').forEach(b => b.onclick = async () => {
     const data = await DB.getLocalCopy(indexedDB, Number(b.dataset.restore));
