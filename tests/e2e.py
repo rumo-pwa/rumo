@@ -192,7 +192,7 @@ async def main():
         await page.click('[data-toggle="treino"]'); await page.click('[data-cat="treino"][data-v="Descanso"]')
         ok('Alterado por ti' in await page.inner_text('[data-cat-sec="treino"]'), 'treino alterado')
         ok(await page.inner_text('[data-cat-sec="estudo"] .cat-h b') == est0 and await page.inner_text('[data-cat-sec="poker"] .cat-h b') == pok0, 'estudo e poker ficam iguais')
-        ok(await page.locator('.prev li:has-text("Treino: Descanso")').count() == 1, 'pré-visualização atualiza logo')
+        ok(await page.locator('.prev li.treino:has-text("Descanso")').count() == 1 and await page.locator('.prev li:has-text("Treino: Descanso")').count() == 0, 'pré-visualização atualiza logo (Descanso sem "Treino:")')
         await page.click('[data-toggle="poker"]'); await page.click('[data-cat="poker"][data-v="folga"]')
         ok(await page.locator('.prev li.poker').count() == 0, 'folga tira o poker da pré-visualização')
         await page.click('[data-cat="poker"][data-v="plano"]')
@@ -317,6 +317,13 @@ async def main():
         await page.wait_for_function("self.RUMO_VERSION.startsWith('teste-')", timeout=15000)
         await page.wait_for_selector('.checks')
         ok('4/6' in await page.inner_text('.hero'), 'atualizou sem perder dados')
+        # 8 dias depois, app reaberta (sem sessão do Google): aviso da cópia semanal com um toque
+        await page.clock.fast_forward(8 * 24 * 3600 * 1000)
+        await page.goto(URL + '#hoje'); await page.reload(); await page.wait_for_selector('#banner:not([hidden])')
+        ok('Cópia semanal' in await page.inner_text('#banner'), 'aviso de cópia semanal em atraso')
+        n0 = len([f for f in DRIVE['files'].values() if f.get('kind') == 'copia'])
+        await page.click('#banner button'); await page.wait_for_selector('#toast:has-text("Cópia semanal guardada")')
+        ok(len([f for f in DRIVE['files'].values() if f.get('kind') == 'copia']) == n0 + 1, 'um toque faz a cópia semanal')
         ok(not errs, f'sem erros de JS {errs}')
         await b.close()
 

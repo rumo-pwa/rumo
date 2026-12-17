@@ -5,10 +5,10 @@ Este repositório é público: não tem dados pessoais. O plano entra na app pel
 
 ## 1. Publicar no GitHub Pages
 
-1. Em github.com/new, cria um repositório público chamado `rumo`.
+1. O repositório é `rumo-pwa/rumo` (organização à parte, para a app não partilhar a origem com o site pessoal).
 2. Envia os ficheiros desta pasta (Add file → Upload files, ou `git push`). Não envies o `plano-inicial.json`.
 3. Em Settings → Pages: Source = "Deploy from a branch", branch `main`, pasta `/ (root)`, Save.
-4. A app fica em `https://rumo-app.github.io/rumo/` (demora 1–2 minutos na primeira vez).
+4. A app está em `https://rumo-pwa.github.io/rumo/` (demora 1–2 minutos na primeira vez).
 
 ## 2. Ligar o Google (Polarize Rail e cópias no Drive)
 
@@ -16,10 +16,10 @@ Em console.cloud.google.com:
 
 1. Cria um projeto novo, por exemplo "Rumo".
 2. APIs e serviços → Biblioteca: ativa a **Google Drive API** e a **Google Picker API**.
-3. Ecrã de consentimento OAuth (Google Auth Platform): tipo **Externo**, nome "Rumo", o teu email. Em Público, adiciona o teu Gmail como utilizador de teste. A app só pede o acesso `drive.file` (só vê os ficheiros que escolheres ou que ela criar), por isso não precisa de verificação da Google.
+3. Ecrã de consentimento OAuth (Google Auth Platform): tipo **Externo**, nome "Rumo", o teu email. Em Público, adiciona o teu Gmail como **utilizador de teste** (sem isto o Google dá "Erro 403: access_denied"). A app só pede o acesso `drive.file` (só vê os ficheiros que escolheres ou que ela criar), por isso não precisa de verificação da Google.
 4. Credenciais → Criar credenciais → **ID de cliente OAuth** → Aplicação Web.
-   Em "Origens JavaScript autorizadas" põe `https://rumo-app.github.io` (sem `/rumo`). Não é preciso "URI de redirecionamento". Copia o **Client ID**.
-5. Credenciais → Criar credenciais → **Chave de API**. Restringe-a: Referenciadores HTTP = `https://rumo-app.github.io/*`; APIs = Google Picker API.
+   Em "Origens JavaScript autorizadas" põe `https://rumo-pwa.github.io` (sem `/rumo` e sem barra no fim). Não é preciso "URI de redirecionamento". Copia o **Client ID**.
+5. Credenciais → Criar credenciais → **Chave de API**. Restringe-a: Referenciadores HTTP = `https://rumo-pwa.github.io/*`; APIs = Google Picker API.
 6. No painel do projeto, copia o **número do projeto** (Project number).
 7. Abre o `config.js`, cola os três valores e publica outra vez. Estes valores não são segredos (não há client_secret); ficam protegidos pelas restrições ao teu domínio.
 

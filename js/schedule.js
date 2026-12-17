@@ -106,7 +106,7 @@ export function resolveDay(date, { schedules, calendarByDate }) {
   // Treino: o calendário diz qual.
   if (cal && cal.treino) {
     blocks = blocks.map(b => b.kind === 'treino'
-      ? { ...b, label: /^caminhada/i.test(cal.treino) ? cal.treino : `Treino: ${cal.treino}` }
+      ? { ...b, label: /^(caminhada|descanso)/i.test(cal.treino) ? cal.treino : `Treino: ${cal.treino}` }
       : b);
   }
 

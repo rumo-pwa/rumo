@@ -32,16 +32,27 @@ async function boot() {
   await loadAll();
   await dailyLocalCopy();
   await refreshPersist();
-  if (hasPlan() && driveBackupDue(S) && S.metaMap.google?.folderId) {
-    showBanner('Cópia semanal no Drive por fazer.', 'Fazer agora', async () => {
-      $('#banner').hidden = true;
-      try { await backupNow(ctx); toast('Cópia guardada e confirmada no Drive.'); } catch (e) { toast(e.message, null, null, 6000); }
-    });
-  }
+  offerDriveBackup();
   window.addEventListener('hashchange', route);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) route(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { route(); offerDriveBackup(); } });
   setInterval(() => { if (!document.hidden && currentTab() === 'hoje') route(); }, 60000);
   route();
+}
+
+// Cópia semanal no Drive: com a sessão do Google ligada faz-se sozinha; sem sessão, o Google só deixa
+// pedir login depois de um toque, por isso aparece um aviso com um botão (o token nunca é guardado).
+let autoBackupBusy = false;
+async function offerDriveBackup() {
+  const g = S.metaMap.google || {};
+  if (!hasPlan() || !G.configured() || !(g.railId || g.folderId || g.lastDriveBackup) || !driveBackupDue(S) || autoBackupBusy) return;
+  const run = async () => {
+    autoBackupBusy = true; $('#banner').hidden = true;
+    try { await backupNow(ctx); toast('Cópia semanal guardada e confirmada no Drive.'); }
+    catch (e) { toast(e.message, null, null, 6000); }
+    finally { autoBackupBusy = false; }
+  };
+  if (G.hasToken()) return run();
+  if ($('#banner').hidden) showBanner('Cópia semanal no Drive por fazer.', 'Fazer agora', run);
 }
 
 async function loadAll() {

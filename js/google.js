@@ -8,6 +8,18 @@ export const KEEP_DRIVE = 8;
 export const FOLDER_NAME = 'Rumo — cópias';
 
 let token = null, tokenExp = 0;
+
+// Mensagens do Google em português.
+export function googleError(code, fallback) {
+  const m = {
+    popup_closed: 'Fechaste a janela do Google antes de terminar.',
+    popup_failed_to_open: 'O browser bloqueou a janela do Google. Permite pop-ups para este site.',
+    access_denied: 'O Google recusou o acesso. Confirma que o teu Gmail está nos utilizadores de teste do projeto.',
+    invalid_client: 'Client ID do Google inválido (config.js).',
+    origin_mismatch: 'Este endereço não está nas origens autorizadas do Google Cloud.',
+  };
+  return m[code] || fallback || 'Não foi possível ligar ao Google.';
+}
 const cfg = () => self.RUMO_CONFIG || {};
 export const configured = () => !!cfg().googleClientId;
 export const hasToken = () => !!token && Date.now() < tokenExp - 60000;
@@ -32,11 +44,11 @@ export async function getToken() {
       client_id: cfg().googleClientId,
       scope: SCOPE,
       callback: (r) => {
-        if (r.error) return reject(new Error(r.error_description || r.error));
+        if (r.error) return reject(new Error(googleError(r.error, r.error_description)));
         token = r.access_token; tokenExp = Date.now() + (Number(r.expires_in) || 3600) * 1000;
         resolve(token);
       },
-      error_callback: (e) => reject(new Error(e?.message || 'Login cancelado')),
+      error_callback: (e) => reject(new Error(googleError(e?.type, e?.message))),
     });
     client.requestAccessToken({ prompt: '' });
   });

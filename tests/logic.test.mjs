@@ -72,4 +72,9 @@ eq(resolveDay(D('2027-01-06'),S).flags.exame,true,'6 jan é dia de exame');
   eq([r4.auto.bloco1,r4.auto.bloco2],[false,true],'estudo só tarde');
   const r5=resolveDay(d,{...S,calendarByDate:{...S.calendarByDate,[d]:{...base, override:{poker:'15h–17h + 22h30–0h30'}}}});
   eq(r5.blocks.filter(b=>b.kind==='poker').length,2,'duas sessões de poker por alteração'); }
+{ const d=D('2026-12-23'); const base=S.calendarByDate[d];
+  const r=resolveDay(d,{...S,calendarByDate:{...S.calendarByDate,[d]:{...base, override:{treino:'Descanso'}}}});
+  eq(r.blocks.find(b=>b.kind==='treino').label,'Descanso','descanso aparece como "Descanso", não como treino'); }
+const { googleError } = await import('../js/google.js');
+eq([googleError('popup_closed'), googleError('xyz','fallback')],['Fechaste a janela do Google antes de terminar.','fallback'],'erros do Google em português');
 process.exit(fails?1:0);
