@@ -1,4 +1,4 @@
-import { levelOf, progressOf, computeLevels, studyMonths, seriesFor, disciplineLevel, nextTestDate, fmtPace } from '../js/levels.js';
+import { levelOf, progressOf, computeLevels, studyMonths, seriesFor, disciplineLevel, nextTestDate, fmtPace, socialLevel, overdue, dueDate } from '../js/levels.js';
 import { resolveDay } from '../js/schedule.js';
 import { addDays, weekdayIdx } from '../js/util.js';
 import fs from 'node:fs';
@@ -97,4 +97,19 @@ const T6 = mobS.testes.map((t, i) => ({ id: `${tday}|${t.id}`, date: tday, teste
 eq(new Set(T6.map(t => t.id)).size, 6, 'seis resultados com ids distintos (nenhum substitui outro)');
 const L6 = computeLevels({ goals, workouts: [], tests: T6, days: {}, today: tday }).areas.find(a => a.area.id === 'mobilidade');
 eq(L6.goals.filter(g => !g.porDefinir).map(g => [g.goal.id, g.atual]), [['dedos', 1], ['agachamento', 2], ['ponte', 6], ['wallangel', 1], ['joelho', 3]], 'cada objetivo lê o seu teste');
+
+// ---- Pessoas e Social ----
+const P = { id: 'p', nome: 'X', cadaDias: 7, desde: '2028-03-06', ultimo: null };
+eq(overdue(P, [], '2028-03-06'), 0, 'nunca contactado: é para hoje no dia em que entra');
+eq(overdue(P, [], '2028-03-08'), 2, 'nunca contactado: 2 dias depois está 2 dias atrasado');
+const C = []; for (let k = 0; k < 9; k++) C.push({ id: 'c' + k, personId: 'p', date: addDays('2028-03-06', 7 * k) });
+eq(dueDate(P, C, '2028-03-10'), '2028-03-13', 'próximo = último contacto + 7 dias');
+const s1 = socialLevel([P], C, addDays('2028-03-06', 59));
+eq([s1.streak, s1.level, s1.descidas], [60, levelOf(60 / 90), 0], '60 dias com todos a tempo');
+const s2 = socialLevel([P], C, addDays('2028-03-06', 56 + 7 + 21));
+eq(s2.level <= levelOf(63 / 90) && s2.level >= levelOf(63 / 90) - 30 && s2.descidas >= 1, true, 'parar de contactar: desce aos poucos (−10 por semana com alguém >7 dias atrasado)');
+eq(s2.streak, 0, 'sequência volta a 0 quando alguém fica atrasado');
+eq(socialLevel([], [], '2028-03-10').level, 0, 'sem pessoas: 0');
+const L2 = computeLevels({ goals, workouts: [], tests: [], days: {}, today: addDays('2028-03-06', 59), people: [P], contacts: C });
+eq(L2.areas.find(a => a.area.id === 'social').calibrada, true, 'Social entra no nível geral quando há pessoas');
 process.exit(fails ? 1 : 0);

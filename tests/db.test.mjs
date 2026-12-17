@@ -60,6 +60,10 @@ const after = await DB.get(db, 'calendar', c0.date);
 ok(after.override?.treino === 'Descanso' && after.compromissos?.length === 1 && info.keptEdited === 1, 'reimportar mantém as tuas alterações e compromissos');
 ok(after.notas === c0.notas, 'reimportar atualiza o valor do plano por baixo');
 ok((await DB.get(db, 'calendar', seed.stores.calendar[1].date)).notas === seed.stores.calendar[1].notas, 'os outros dias vêm do plano');
+await DB.put(db, 'people', { ...seed.stores.people[0], cadaDias: 3, desde: '2027-12-01' });
+const info2 = await DB.applyImport(db, seed, idb);
+const pp = await DB.get(db, 'people', seed.stores.people[0].id);
+ok(pp.cadaDias === 3 && pp.desde === '2027-12-01' && info2.keptPeople === 1, 'reimportar o plano não mexe nas pessoas que já editaste');
 db.close();
 
 // 9) migração real v1 → v2: dias editados no formato antigo passam a alterações por campo

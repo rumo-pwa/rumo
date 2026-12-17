@@ -230,11 +230,14 @@ export async function applyImport(db, obj, idb = globalThis.indexedDB) {
     }
   }
   info.keptEdited = 0;
+  const existingPeople = new Set(obj.kind !== 'backup' && info.stores.includes('people') ? (await getAll(db, 'people')).map(p => p.id) : []);
   const tx = db.transaction(info.stores, 'readwrite');
   for (const s of info.stores) {
     const st = tx.objectStore(s);
     if (obj.kind === 'backup') st.clear();
     for (let rec of obj.stores[s]) {
+      // pessoas que já existem ficam como as deixaste (nome, frequência, data de entrada)
+      if (s === 'people' && obj.kind !== 'backup' && existingPeople.has(rec.id)) { info.keptPeople = (info.keptPeople || 0) + 1; continue; }
       if (s === 'calendar' && mine[rec.date]) {
         const m = mine[rec.date];
         rec = { ...rec, ...(m.override ? { override: m.override } : {}), ...(m.compromissos ? { compromissos: m.compromissos } : {}), editadoEm: m.editadoEm };

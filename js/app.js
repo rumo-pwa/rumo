@@ -5,12 +5,14 @@ import { icon } from './icons.js';
 import { renderTreino, renderProgresso, applyGoalOverrides } from './treino.js';
 import { howTo, hasAnim, wireAnims } from './anim.js';
 import * as G from './google.js';
+import { renderPessoas, dueToday, logContact, statusText } from './pessoas.js';
+import { renderHorario } from './horario.js';
 import { renderPoker, googleSection, bindGoogleSection, driveBackupDue, backupNow, restoreFromDrive } from './poker.js';
 
 const APP_VERSION = self.RUMO_VERSION || '?';
 const S = {
   db: null, schedules: [], calendarByDate: {}, plan: [], days: {},
-  workouts: [], tests: [], weights: [], mobility: [], goals: [], metaMap: {},
+  workouts: [], tests: [], weights: [], mobility: [], goals: [], metaMap: {}, people: [], contacts: [],
   editChecks: false, persisted: null, lastLocalCopy: null, copyError: null, lastExport: null,
 };
 const $ = (s, el = document) => el.querySelector(s);
@@ -59,6 +61,9 @@ async function loadAll() {
   const [schedules, calendar, plan, days, meta, workouts, tests, weights, mobility, goals] = await Promise.all(
     ['schedules', 'calendar', 'trainingPlan', 'days', 'meta', 'workouts', 'tests', 'weights', 'mobility', 'goals'].map(n => DB.getAll(S.db, n)));
   Object.assign(S, { workouts, tests, weights, mobility, goals });
+  [S.people, S.contacts] = await Promise.all([DB.getAll(S.db, 'people'), DB.getAll(S.db, 'contacts')]);
+  // Quem ainda não tem data de entrada conta a partir de hoje (a 1.ª vez que a app o vê).
+  for (const p of S.people) if (!p.desde) { p.desde = todayISO(); await DB.put(S.db, 'people', p); }
   S.rail = await DB.get(S.db, 'poker', 'rail');
   S.schedules = schedules;
   S.calendarByDate = Object.fromEntries(calendar.map(c => [c.date, c]));
@@ -158,7 +163,8 @@ function toast(text, action, onAction, ms = 4000) {
 
 function currentTab() { return (location.hash.slice(1).split('/')[0]) || 'hoje'; }
 
-const TABS = [['hoje', 'Hoje', 'today'], ['progresso', 'Progresso', 'levels'], ['treino', 'Treino', 'dumbbell'], ['poker', 'Poker', 'spade'], ['calendario', 'Calendário', 'calendar']];
+const TABS = [['hoje', 'Hoje', 'today'], ['progresso', 'Progresso', 'levels'], ['treino', 'Treino', 'dumbbell'], ['pessoas', 'Pessoas', 'people'], ['poker', 'Poker', 'spade']];
+const OTHER = ['dia', 'dados', 'calendario', 'horario'];
 const ctx = { S, DB, render: (h, k) => render(h, k), ask: (...x) => ask(...x), toast: (...x) => toast(...x), view, route: () => route(), pageHead: (...x) => pageHead(...x) };
 
 function drawTabs(t) {
@@ -170,13 +176,15 @@ function drawTabs(t) {
 function route() {
   if (guardLeave()) return;
   const [tab, arg, arg2] = location.hash.slice(1).split('/');
-  const t = TABS.some(x => x[0] === tab) || tab === 'dia' || tab === 'dados' ? tab : 'hoje';
-  drawTabs(t === 'dia' ? 'hoje' : t);
+  const t = TABS.some(x => x[0] === tab) || OTHER.includes(tab) ? tab : 'hoje';
+  drawTabs(OTHER.includes(t) ? 'hoje' : t);
   if (!hasPlan() && t !== 'dados') return renderWelcome();
   if (t === 'hoje') return renderHoje(arg && /^\d{4}-\d{2}-\d{2}$/.test(arg) ? arg : todayISO());
   if (t === 'dia' && arg && /^\d{4}-\d{2}-\d{2}$/.test(arg)) return renderEditDay(arg);
   if (t === 'progresso') return renderProgresso(ctx);
   if (t === 'poker') return renderPoker(ctx);
+  if (t === 'pessoas') return renderPessoas(ctx, arg && decodeURIComponent(arg));
+  if (t === 'horario') return renderHorario(ctx, arg);
   if (t === 'treino') return renderTreino(ctx, arg || 'forca', arg2);
   if (t === 'calendario') return renderCalendario(arg && /^\d{4}-\d{2}$/.test(arg) ? arg : todayISO().slice(0, 7));
   return renderDados();
@@ -313,6 +321,10 @@ function renderHoje(date) {
     return `<li class="${cls} ${b.kind || ''} ${b.conflito ? 'conf' : ''}"><span class="t">${fmtMin(b.start)}</span><span class="l">${esc(b.label)}${b.kind === 'evento' ? ` <small>até ${fmtMin(b.end)}</small>` : b.fixed ? ' <small>fixo</small>' : ''}</span></li>`;
   }).join('');
 
+  const due = isToday ? dueToday(S, date) : [];
+  const ligar = due.length ? `<section class="sec"><h2>Hoje liga a</h2><ul class="people">${due.map(({ p, o }) => `<li class="${o > 0 ? 'late' : 'due'}">
+      <a href="#pessoas/${encodeURIComponent(p.id)}" class="pp"><b>${esc(p.nome)}</b><small>${statusText(o)}</small></a>
+      <button class="add" data-talk="${esc(p.id)}" aria-label="Falei hoje com ${esc(p.nome)}">${icon('check')}Falei</button></li>`).join('')}</ul></section>` : '';
   const pct = Math.round(sc.pct * 100);
   render(`
     <header class="dayhead">
@@ -325,7 +337,7 @@ function renderHoje(date) {
         <button class="circ" data-go="-1" aria-label="Dia anterior">${icon('left')}</button>
         <button class="circ" data-go="1" aria-label="Dia seguinte">${icon('right')}</button>
         <a class="circ" href="#dia/${date}" aria-label="Editar este dia">${icon('edit')}</a>
-        <a class="circ" href="#dados" aria-label="Dados e cópias">${icon('data')}</a>
+        <a class="circ" href="#calendario" aria-label="Calendário">${icon('calendar')}</a>
       </div>
     </header>
 
@@ -340,6 +352,7 @@ function renderHoje(date) {
     ${pills.length ? `<div class="pills">${pills.map(([k, ic, t]) => `<div class="pill ${k}">${icon(ic)}<span>${t}</span></div>`).join('')}</div>` : ''}
 
     ${agora}
+    ${ligar}
 
     <section class="sec">
       <div class="sec-h"><h2>Checklist</h2><button class="link" id="editChecks" data-f="editChecks">${edit ? 'Concluir' : 'Editar'}</button></div>
@@ -360,6 +373,7 @@ function renderHoje(date) {
 
   view().querySelectorAll('[data-go]').forEach(b => b.onclick = () => { location.hash = `#hoje/${addDays(date, Number(b.dataset.go))}`; });
   $('#editChecks').onclick = () => { S.editChecks = !S.editChecks; renderHoje(date); };
+  view().querySelectorAll('[data-talk]').forEach(b => b.onclick = async () => { await logContact(ctx, b.dataset.talk); route(); });
   view().querySelectorAll('.chk [data-act]').forEach(el => el.onclick = (e) => {
     e.stopPropagation();
     onCheck(date, r, el.closest('.chk').dataset.k, el.dataset.act);
@@ -666,7 +680,8 @@ function renderCalendario(ym) {
   const prev = new Date(y, m - 2, 1), next = new Date(y, m, 1);
   const ymOf = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
   render(`
-    ${pageHead('Calendário', `Cumprimento até hoje <b>${avg}%</b>`)}
+    <header class="head row"><div><h1>Calendário</h1><p class="sub">Cumprimento até hoje <b>${avg}%</b></p></div>
+      <a class="circ" href="#horario" aria-label="Horário semanal">${icon('clock')}</a><a class="circ" href="#dados" aria-label="Dados e cópias">${icon('data')}</a></header>
     <section class="month">
       <div class="mh">
         <button class="circ" data-ym="${ymOf(prev)}" aria-label="Mês anterior">${icon('left')}</button>

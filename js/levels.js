@@ -97,11 +97,16 @@ export function studyMonths(days, today, horasMes = 25) {
 const ORDER = ['forca', 'corrida', 'mobilidade', 'corpo', 'disciplina', 'estudo', 'social'];
 const ord = (id) => { const i = ORDER.indexOf(id); return i < 0 ? 99 : i; };
 
-export function computeLevels({ goals, workouts, tests, days, today }) {
+export function computeLevels({ goals, workouts, tests, days, today, people, contacts }) {
   const data = { workouts, tests };
   const areas = [...goals].sort((a, b) => ord(a.id) - ord(b.id)).map(area => {
     if (area.porCalibrar) return { area, calibrada: false, level: null, goals: [], nota: 'Por calibrar' };
-    if (area.id === 'social') return { area, calibrada: false, level: null, goals: [], nota: 'Chega na fase 4' };
+    if (area.id === 'social') {
+      const g = area.objetivos[0];
+      const sl = socialLevel(people || [], contacts || [], today);
+      if (!(people || []).length) return { area, calibrada: false, level: null, goals: [], nota: 'Sem pessoas' };
+      return { area, calibrada: true, level: sl.level, goals: [{ goal: g, level: sl.level, p: null, atual: sl.streak, inicial: 0, extra: sl }] };
+    }
     if (area.id === 'disciplina') {
       const g = area.objetivos[0];
       const dl = disciplineLevel(days, today);
@@ -164,4 +169,47 @@ export function validDays(days) {
 export function fmtPace(min, km) {
   const tot = Math.round(min / km * 60);
   return `${Math.floor(tot / 60)}:${String(tot % 60).padStart(2, '0')}/km`;
+}
+
+// ---------------- Pessoas e Social ----------------
+// Uma pessoa está "a tempo" num dia se esse dia não passou da data em que devia ser contactada
+// (último contacto + frequência; quem nunca foi contactado conta desde o dia em que entrou na app).
+
+export function lastContact(person, contacts, date) {
+  let last = person.ultimo && person.ultimo <= date ? person.ultimo : null;
+  for (const c of contacts) if (c.personId === person.id && c.date <= date && (!last || c.date > last)) last = c.date;
+  return last;
+}
+
+export function dueDate(person, contacts, date) {
+  const last = lastContact(person, contacts, date);
+  return last ? addDays(last, person.cadaDias) : (person.desde || date);
+}
+
+// Dias de atraso nessa data (≤ 0 = a tempo; 0 = é hoje).
+export function overdue(person, contacts, date) {
+  const due = dueDate(person, contacts, date);
+  return Math.round((Date.parse(date) - Date.parse(due)) / 86400000);
+}
+
+// Social (folha: "todas as pessoas contactadas a tempo durante 3 meses"; desce 10 se no domingo
+// alguém estiver em atraso há mais de 7 dias; avaliação à segunda; começa na 1.ª semana completa).
+export function socialLevel(people, contacts, today) {
+  const active = people.filter(p => p.desde && p.desde <= today);
+  if (!active.length) return { level: 0, streak: 0, best: 0, descidas: 0 };
+  const first = active.map(p => p.desde).sort()[0];
+  let firstMon = first; while (weekdayIdx(firstMon) !== 0) firstMon = addDays(firstMon, 1);
+  let L = 0, run = 0, best = 0, descidas = 0;
+  for (let d = first; d <= today; d = addDays(d, 1)) {
+    if (weekdayIdx(d) === 0 && addDays(d, -7) >= firstMon) {
+      const sun = addDays(d, -1);
+      if (active.some(p => p.desde <= sun && overdue(p, contacts, sun) > 7)) { L = Math.max(0, L - 10); descidas++; }
+    }
+    const ok = active.filter(p => p.desde <= d).every(p => overdue(p, contacts, d) <= 0);
+    if (ok) run++;
+    else if (d !== today) run = 0;
+    best = Math.max(best, run);
+    L = Math.max(L, levelOf(run / 90));
+  }
+  return { level: L, streak: run, best, descidas };
 }

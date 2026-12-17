@@ -17,6 +17,7 @@ const P = {
   chevron: '<path d="M6 9l6 6 6-6"/>',
   levels: '<path d="M4 20V14M10 20V9M16 20V4M22 20H2"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  people: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6"/>',
   flame: '<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.6 1 2.5 2 3 0-3.5-.5-6 1-8.5z"/>',
 };
 export function icon(name, cls = '') {

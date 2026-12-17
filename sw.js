@@ -5,7 +5,7 @@ importScripts('version.js');
 const CACHE = 'rumo-' + self.RUMO_VERSION;
 const ASSETS = [
   './', 'index.html', 'version.js', 'config.js', 'manifest.webmanifest',
-  'css/app.css', 'js/app.js', 'js/db.js', 'js/schedule.js', 'js/util.js', 'js/icons.js', 'js/treino.js', 'js/levels.js', 'js/chart.js', 'js/anim.js', 'js/rail.js', 'js/google.js', 'js/poker.js', 'vendor/xlsx.mini.min.js',
+  'css/app.css', 'js/app.js', 'js/db.js', 'js/schedule.js', 'js/util.js', 'js/icons.js', 'js/treino.js', 'js/levels.js', 'js/chart.js', 'js/anim.js', 'js/rail.js', 'js/google.js', 'js/poker.js', 'js/pessoas.js', 'js/horario.js', 'vendor/xlsx.mini.min.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
 ];
 

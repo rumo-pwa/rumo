@@ -316,7 +316,7 @@ function renderExercise(ctx, name) {
 
 export function renderProgresso(ctx) {
   const { S } = ctx;
-  const L = computeLevels({ goals: S.goals, workouts: S.workouts, tests: S.tests, days: S.days, today: todayISO() });
+  const L = computeLevels({ goals: S.goals, workouts: S.workouts, tests: S.tests, days: S.days, today: todayISO(), people: S.people, contacts: S.contacts });
   const colors = { forca: 'var(--green)', corrida: 'var(--orange)', mobilidade: 'var(--blue)', disciplina: 'var(--lime)', estudo: '#c58bff', social: '#ff6fa8', corpo: 'var(--muted)' };
   const r = 52, c = 2 * Math.PI * r;
   const areas = L.areas.map(a => {
@@ -327,13 +327,13 @@ export function renderProgresso(ctx) {
     }
     const goals = a.goals.map(g => {
       const go = g.goal;
-      const atual = go.unidade === 'sim/não' ? (g.atual == null ? '—' : g.atual >= 1 ? 'sim' : 'não') : go.id === 'horas' ? `${fmtN(g.atual)} de ${go.meta} meses` : go.id === 'dias80' ? `sequência atual ${g.atual} dias · melhor ${g.extra?.best ?? 0}${g.extra?.descidas ? ` · ${g.extra.descidas} semana${g.extra.descidas > 1 ? 's' : ''} com descida` : ''}` : `${fmtN(g.atual)} → ${fmtN(go.meta)} ${esc(go.unidade)}`;
+      const atual = go.unidade === 'sim/não' ? (g.atual == null ? '—' : g.atual >= 1 ? 'sim' : 'não') : go.id === 'horas' ? `${fmtN(g.atual)} de ${go.meta} meses` : go.id === 'atempo' ? `todos a tempo há ${g.atual} dias · melhor ${g.extra?.best ?? 0}${g.extra?.descidas ? ` · ${g.extra.descidas} semana${g.extra.descidas > 1 ? 's' : ''} com descida` : ''}` : go.id === 'dias80' ? `sequência atual ${g.atual} dias · melhor ${g.extra?.best ?? 0}${g.extra?.descidas ? ` · ${g.extra.descidas} semana${g.extra.descidas > 1 ? 's' : ''} com descida` : ''}` : `${fmtN(g.atual)} → ${fmtN(go.meta)} ${esc(go.unidade)}`;
       const testBtn = STRENGTH_TESTS.find(t => t.id === go.id) ? `<button class="link sm" data-test="${go.id}">Registar teste</button>` : '';
       const defBtn = g.porDefinir ? `<button class="link sm" data-meta="${go.id}">Definir meta</button>` : '';
       const ch = g.serie?.length > 1 ? `<details class="more"><summary>gráfico ${icon('chevron')}</summary>${lineChart(g.serie, { unit: go.unidade, meta: go.meta, menosMelhor: !!go.menosMelhor, color: col, h: 120 })}</details>` : '';
       return `<li><div class="gt"><span>${esc(go.texto)}</span><b>${g.porDefinir ? '—' : g.level}</b></div>
         <div class="bar"><i style="width:${(g.level / 10).toFixed(1)}%;background:${col}"></i></div>
-        <div class="gs"><small>${g.porDefinir ? 'meta por definir' : g.atual == null ? 'por medir' : atual}${g.inicial != null && !['horas', 'dias80'].includes(go.id) && go.unidade !== 'sim/não' ? ` · início ${fmtN(g.inicial)}` : ''}</small>${testBtn}${defBtn}</div>${ch}</li>`;
+        <div class="gs"><small>${g.porDefinir ? 'meta por definir' : g.atual == null ? 'por medir' : atual}${g.inicial != null && !['horas', 'dias80', 'atempo'].includes(go.id) && go.unidade !== 'sim/não' ? ` · início ${fmtN(g.inicial)}` : ''}</small>${testBtn}${defBtn}</div>${ch}</li>`;
     }).join('');
     return `<section class="area"><div class="ah"><h2>${esc(a.area.nome)}</h2><b style="color:${col}">${a.level}</b></div>
       <div class="bar big"><i style="width:${(a.level / 10).toFixed(1)}%;background:${col}"></i></div>
@@ -379,7 +379,7 @@ export function applyGoalOverrides(S) {
 
 function claudeSummary(S) {
   const since = addDays(todayISO(), -28);
-  const L = computeLevels({ goals: S.goals, workouts: S.workouts, tests: S.tests, days: S.days, today: todayISO() });
+  const L = computeLevels({ goals: S.goals, workouts: S.workouts, tests: S.tests, days: S.days, today: todayISO(), people: S.people, contacts: S.contacts });
   const lines = [`Resumo de treino do Rumo (${fmtDateShort(since)} – ${fmtDateShort(todayISO())}). Ajuda-me a ajustar a dificuldade.`, ''];
   const ws = S.workouts.filter(w => w.date >= since).sort((a, b) => a.date < b.date ? -1 : 1);
   for (const w of ws) {
