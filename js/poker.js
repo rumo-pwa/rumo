@@ -149,7 +149,7 @@ export function googleSection(ctx) {
       <li><span>Última sincronização do poker</span><b>${st.lastRailSync ? fmtDateTime(st.lastRailSync) : '—'}</b></li>
       <li><span>Última cópia no Drive</span><b class="${late ? 'bad' : 'ok'}">${st.lastDriveBackup ? fmtDateTime(st.lastDriveBackup) : 'nunca'}${late && st.lastDriveBackup ? ' · atrasada' : ''}</b></li>
     </ul>
-    ${st.driveError ? `<div class="alert warn">Falhou a última cópia no Drive: ${esc(st.driveError)}</div>` : ''}
+    ${st.driveError && !(st.lastDriveBackup >= (st.driveErrorAt || 0)) ? `<div class="alert warn">Falhou a última cópia no Drive: ${esc(st.driveError)}</div>` : ''}
     <button class="btn primary" id="gBackup">Fazer cópia no Drive agora</button>
     <button class="btn" id="gRestore">Restaurar do Drive…</button>
     <button class="btn" id="gPick">${st.railId ? 'Trocar o ficheiro do Rail' : 'Escolher o Polarize Rail'}</button>
