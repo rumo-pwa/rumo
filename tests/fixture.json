@@ -1,0 +1,1249 @@
+{
+ "app": "rumo",
+ "kind": "plano-inicial",
+ "format": 1,
+ "origem": "Dados de exemplo para testes",
+ "stores": {
+  "schedules": [
+   {
+    "id": "horario-exemplo",
+    "nome": "Exemplo",
+    "inicio": "2027-12-13",
+    "acordarBase": "9h30",
+    "linhas": [
+     {
+      "hora": "9h30–9h45",
+      "dias": [
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua",
+       "Acordar, água, 10 min na rua"
+      ]
+     },
+     {
+      "hora": "9h45–10h15",
+      "dias": [
+       "Treino: Força A",
+       "Treino: corrida leve + core",
+       "Treino: Força B",
+       "Treino: Mobilidade A",
+       "Treino: Mobilidade B",
+       "Treino: Força C",
+       "Caminhada 30 min"
+      ],
+      "kind": "treino"
+     },
+     {
+      "hora": "10h15–10h30",
+      "dias": [
+       "Banho",
+       "Banho",
+       "Banho",
+       "Banho",
+       "Banho",
+       "Banho",
+       "Banho"
+      ]
+     },
+     {
+      "hora": "10h30–11h",
+      "dias": [
+       "Pequeno-almoço",
+       "Pequeno-almoço",
+       "Pequeno-almoço",
+       "Pequeno-almoço",
+       "Pequeno-almoço",
+       "Pequeno-almoço",
+       "Pequeno-almoço"
+      ]
+     },
+     {
+      "hora": "11h–13h",
+      "dias": [
+       "Foco 1: estudo / trabalho",
+       "Foco 1: estudo / trabalho",
+       "Foco 1: estudo / trabalho",
+       "Foco 1: estudo / trabalho",
+       "Foco 1: estudo / trabalho",
+       "Foco 1: estudo / trabalho",
+       "Livre / arrumar o quarto"
+      ]
+     },
+     {
+      "hora": "13h–14h",
+      "dias": [
+       "Almoço",
+       "Almoço",
+       "Almoço",
+       "Almoço",
+       "Almoço",
+       "Almoço",
+       "Almoço"
+      ]
+     },
+     {
+      "hora": "14h–14h30",
+      "dias": [
+       "Pausa: sair de casa, tarefas",
+       "Pausa: sair de casa, tarefas",
+       "Pausa: sair de casa, tarefas",
+       "Pausa: sair de casa, tarefas",
+       "Pausa: sair de casa, tarefas",
+       "Preparar sessão",
+       "Preparar sessão"
+      ]
+     },
+     {
+      "hora": "14h30–16h30",
+      "dias": [
+       "Foco 2: estudo / trabalho",
+       "Foco 2: estudo / trabalho",
+       "Foco 2: estudo / trabalho",
+       "Foco 2: estudo / trabalho",
+       "Foco 2: estudo / trabalho",
+       "Poker",
+       "Poker"
+      ]
+     },
+     {
+      "hora": "16h30–17h30",
+      "dias": [
+       "Foco 2 (continuação)",
+       "Foco 2 (continuação)",
+       "Foco 2 (continuação)",
+       "Estudo de poker",
+       "Foco 2 (continuação)",
+       "Estudo de poker",
+       "Estudo de poker"
+      ]
+     },
+     {
+      "hora": "17h30–18h30",
+      "dias": [
+       "Estudo de poker",
+       "Estudo de poker",
+       "Estudo de poker",
+       "Sair para o ténis (18h–19h)",
+       "Estudo de poker",
+       "Social / livre",
+       "Planear a semana + 1 contacto da lista"
+      ]
+     },
+     {
+      "hora": "18h30–20h",
+      "dias": [
+       "Livre / social / ligar a alguém",
+       "Livre / social / ligar a alguém",
+       "Livre / social / ligar a alguém",
+       "Ténis até 19h, depois livre",
+       "Sair para o ténis (19h–20h)",
+       "Social / livre",
+       "Livre"
+      ]
+     },
+     {
+      "hora": "20h–21h",
+      "dias": [
+       "Jantar",
+       "Jantar",
+       "Jantar",
+       "Jantar",
+       "Jantar (20h30)",
+       "Jantar",
+       "Jantar"
+      ]
+     },
+     {
+      "hora": "21h–22h15",
+      "dias": [
+       "Livre: família, série",
+       "Livre: família, série",
+       "Livre: família, série",
+       "Livre: família, série",
+       "Livre: família, série",
+       "Social / livre",
+       "Livre: família, série"
+      ]
+     },
+     {
+      "hora": "22h15–22h30",
+      "dias": [
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Preparar sessão + mobilidade diária (5 min)",
+       "Livre"
+      ]
+     },
+     {
+      "hora": "22h30–0h30",
+      "dias": [
+       "Poker",
+       "Poker",
+       "Poker",
+       "Poker",
+       "Poker",
+       "Poker",
+       "Livre"
+      ]
+     },
+     {
+      "hora": "0h30–1h15",
+      "dias": [
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura",
+       "Alongamentos para dormir (5 min), depois leitura"
+      ]
+     },
+     {
+      "hora": "1h15–1h30",
+      "dias": [
+       "Higiene, cama",
+       "Higiene, cama",
+       "Higiene, cama",
+       "Higiene, cama",
+       "Higiene, cama",
+       "Higiene, cama",
+       "Higiene, cama"
+      ]
+     },
+     {
+      "hora": "1h30–9h30",
+      "dias": [
+       "Dormir (8h)",
+       "Dormir (8h)",
+       "Dormir (8h)",
+       "Dormir (8h)",
+       "Dormir (8h)",
+       "Dormir (8h)",
+       "Dormir (8h)"
+      ]
+     }
+    ],
+    "notas": [
+     "Exemplo de nota do horário."
+    ]
+   }
+  ],
+  "calendar": [
+   {
+    "date": "2027-12-15",
+    "acordar": "Aulas",
+    "estudo": "Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Força B",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-16",
+    "acordar": "Aulas",
+    "estudo": "Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Mobilidade A + ténis 18–19h",
+    "notas": null
+   },
+   {
+    "date": "2027-12-17",
+    "acordar": "Aulas",
+    "estudo": "Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Mobilidade B + ténis 19–20h",
+    "notas": null
+   },
+   {
+    "date": "2027-12-18",
+    "acordar": "9h30",
+    "estudo": "Disciplina A",
+    "poker": "15–17h + 22h30–0h30",
+    "treino": "Força C",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-19",
+    "acordar": "9h30",
+    "estudo": "Disciplina A (só manhã)",
+    "poker": "15–17h",
+    "treino": "Caminhada 30 min",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-20",
+    "acordar": "9h30",
+    "estudo": "Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Força A",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-21",
+    "acordar": "9h30",
+    "estudo": "Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Corrida + core",
+    "notas": null
+   },
+   {
+    "date": "2027-12-22",
+    "acordar": "9h30",
+    "estudo": "Sem estudo (viagem)",
+    "poker": "22h30–0h30",
+    "treino": "Força B",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-23",
+    "acordar": "9h30",
+    "estudo": "Sem estudo (Consoada)",
+    "poker": "Folga",
+    "treino": "Mobilidade A",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-24",
+    "acordar": "9h30",
+    "estudo": "Sem estudo (Natal)",
+    "poker": "Folga",
+    "treino": "Mobilidade B",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-25",
+    "acordar": "9h30",
+    "estudo": "Disciplina A",
+    "poker": "15–17h + 22h30–0h30",
+    "treino": "Força C",
+    "notas": null
+   },
+   {
+    "date": "2027-12-26",
+    "acordar": "9h30",
+    "estudo": "Disciplina A (só manhã)",
+    "poker": "15–17h",
+    "treino": "Caminhada (Ecopista)",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-27",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina B (parte 2) · Tarde: Disciplina A",
+    "poker": "22h30–0h30",
+    "treino": "Força A",
+    "notas": null
+   },
+   {
+    "date": "2027-12-28",
+    "acordar": "9h00",
+    "estudo": "Manhã: Disciplina B (parte 2) · Tarde: Disciplina A",
+    "poker": "22h–0h",
+    "treino": "Corrida (Ecopista) + core",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-29",
+    "acordar": "9h00",
+    "estudo": "Manhã: Disciplina B (parte 2) · Tarde: Disciplina A",
+    "poker": "22h–0h",
+    "treino": "Força B",
+    "notas": null
+   },
+   {
+    "date": "2027-12-30",
+    "acordar": "9h00",
+    "estudo": "Sem estudo (passagem de ano)",
+    "poker": "Folga",
+    "treino": "Mobilidade A",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2027-12-31",
+    "acordar": "Livre",
+    "estudo": "Sem estudo (Ano Novo)",
+    "poker": "Opcional 22h–0h",
+    "treino": "Descanso",
+    "notas": "Dia livre"
+   },
+   {
+    "date": "2028-01-01",
+    "acordar": "8h30",
+    "estudo": "Disciplina A: exames antigos (só manhã, regresso)",
+    "poker": "21h30–23h30",
+    "treino": "Força C",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-02",
+    "acordar": "8h30",
+    "estudo": "Manhã: Disciplina A (exames antigos) · Tarde: Disciplina B (parte 2)",
+    "poker": "15–17h",
+    "treino": "Caminhada 30 min",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-03",
+    "acordar": "8h00",
+    "estudo": "Manhã: Disciplina A (exames antigos) · Tarde: Disciplina B (parte 2)",
+    "poker": "21h–23h",
+    "treino": "Força A",
+    "notas": null
+   },
+   {
+    "date": "2028-01-04",
+    "acordar": "7h30",
+    "estudo": "Disciplina A: revisão final (dia todo)",
+    "poker": "Folga",
+    "treino": "Corrida leve + core",
+    "notas": "Véspera de exame"
+   },
+   {
+    "date": "2028-01-05",
+    "acordar": "7h30",
+    "estudo": "EXAME Disciplina A 9h · Tarde: Disciplina B (parte 2)",
+    "poker": "20h30–22h30",
+    "treino": "Mobilidade (10 min)",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-06",
+    "acordar": "7h30",
+    "estudo": "Disciplina B (parte 2), dia todo",
+    "poker": "20h30–22h30",
+    "treino": "Mobilidade A + ténis 18–19h",
+    "notas": null
+   },
+   {
+    "date": "2028-01-07",
+    "acordar": "7h30",
+    "estudo": "Disciplina B: exames antigos + revisão final",
+    "poker": "Folga",
+    "treino": "Mobilidade B + ténis 19–20h",
+    "notas": "Véspera de exame"
+   },
+   {
+    "date": "2028-01-08",
+    "acordar": "7h30",
+    "estudo": "EXAME Disciplina B 9h · Tarde livre",
+    "poker": "22h30–0h30",
+    "treino": "Descanso",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-09",
+    "acordar": "9h30",
+    "estudo": "Sem estudo (descanso)",
+    "poker": "15–17h + 22h30–0h30",
+    "treino": "Força C",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-10",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (parte 3) · Tarde: Disciplina D",
+    "poker": "22h30–0h30",
+    "treino": "Força A",
+    "notas": null
+   },
+   {
+    "date": "2028-01-11",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (parte 3) · Tarde: Disciplina D",
+    "poker": "22h30–0h30",
+    "treino": "Corrida + core",
+    "notas": null
+   },
+   {
+    "date": "2028-01-12",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (parte 3) · Tarde: Disciplina D",
+    "poker": "22h30–0h30",
+    "treino": "Força B",
+    "notas": null
+   },
+   {
+    "date": "2028-01-13",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (exames antigos) · Tarde: Disciplina D",
+    "poker": "22h30–0h30",
+    "treino": "Mobilidade A + ténis 18–19h",
+    "notas": null
+   },
+   {
+    "date": "2028-01-14",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (exames antigos) · Tarde: Disciplina D",
+    "poker": "22h30–0h30",
+    "treino": "Mobilidade B + ténis 19–20h",
+    "notas": null
+   },
+   {
+    "date": "2028-01-15",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina D · Tarde: Disciplina C (revisão)",
+    "poker": "15–17h + 22h30–0h30",
+    "treino": "Força C",
+    "notas": null
+   },
+   {
+    "date": "2028-01-16",
+    "acordar": "9h30",
+    "estudo": "Disciplina C: revisão final",
+    "poker": "15–17h",
+    "treino": "Caminhada 30 min",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-17",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina C (revisão leve) · EXAME Disciplina C 17h",
+    "poker": "22h30–0h30",
+    "treino": "Força A",
+    "notas": "Nota de exemplo"
+   },
+   {
+    "date": "2028-01-18",
+    "acordar": "9h30",
+    "estudo": "Disciplina D: exames antigos + revisão final",
+    "poker": "22h30–0h30",
+    "treino": "Corrida + core",
+    "notas": null
+   },
+   {
+    "date": "2028-01-19",
+    "acordar": "9h30",
+    "estudo": "Manhã: Disciplina D (revisão leve) · EXAME Disciplina D 14h30",
+    "poker": "22h30–0h30",
+    "treino": "Força B",
+    "notas": "Nota de exemplo"
+   }
+  ],
+  "trainingPlan": [
+   {
+    "id": "forca-a",
+    "nome": "Força A",
+    "dia": "Segunda",
+    "tipo": "forca",
+    "chaves": [
+     "Força A"
+    ],
+    "exercicios": [
+     {
+      "nome": "Flexões",
+      "series": "4 × 8–12",
+      "descanso": "90 s",
+      "notas": "Pára 2 reps antes de falhar. Quando fizeres 4 × 12, pés elevados numa cadeira",
+      "registo": "Flexões"
+     },
+     {
+      "nome": "Agachamento lento",
+      "series": "4 × 15",
+      "descanso": "90 s",
+      "notas": "3 s a descer. Quando ficar fácil, mochila com livros",
+      "registo": "Agachamento lento"
+     },
+     {
+      "nome": "Remo curvado com mochila",
+      "series": "4 × 10–15",
+      "descanso": "90 s",
+      "notas": "Mochila com livros nas duas mãos, tronco inclinado a 45°, costas direitas, puxar a mochila ao umbigo. Mais difícil: mais livros",
+      "registo": "Remo com mochila"
+     },
+     {
+      "nome": "Lunge para trás",
+      "series": "3 × 10 por perna",
+      "descanso": "60 s",
+      "notas": "Joelho de trás quase a tocar no chão",
+      "registo": "Lunge para trás"
+     },
+     {
+      "nome": "Prancha",
+      "series": "3 × 30–45 s",
+      "descanso": "45 s",
+      "notas": "Corpo em linha, sem deixar a anca cair",
+      "registo": "Prancha (s)"
+     }
+    ]
+   },
+   {
+    "id": "corrida-core",
+    "nome": "Corrida + core",
+    "dia": "Terça",
+    "tipo": "corrida",
+    "chaves": [
+     "Corrida"
+    ],
+    "exercicios": [
+     {
+      "nome": "Corrida leve",
+      "series": "20 min",
+      "descanso": "—",
+      "notas": "Ritmo em que consegues falar. Não mais: a energia faz falta para ganhar massa",
+      "registo": "Corrida"
+     },
+     {
+      "nome": "Dead bug",
+      "series": "3 × 10 por lado",
+      "descanso": "45 s",
+      "notas": "Costas coladas ao chão",
+      "registo": "Dead bug"
+     },
+     {
+      "nome": "Prancha lateral",
+      "series": "2 × 30 s por lado",
+      "descanso": "30 s",
+      "notas": null,
+      "registo": "Prancha lateral (s)"
+     }
+    ]
+   },
+   {
+    "id": "forca-b",
+    "nome": "Força B",
+    "dia": "Quarta",
+    "tipo": "forca",
+    "chaves": [
+     "Força B"
+    ],
+    "exercicios": [
+     {
+      "nome": "Pike push-ups (ombros)",
+      "series": "3 × 6–10",
+      "descanso": "90 s",
+      "notas": "Anca bem alta, cabeça desce entre as mãos",
+      "registo": "Pike push-ups"
+     },
+     {
+      "nome": "Agachamento búlgaro",
+      "series": "3 × 8–12 por perna",
+      "descanso": "90 s",
+      "notas": "Pé de trás numa cadeira",
+      "registo": "Agachamento búlgaro"
+     },
+     {
+      "nome": "Remo com toalha na porta",
+      "series": "4 × 10–15",
+      "descanso": "60 s",
+      "notas": "Toalha à volta do puxador de uma porta fechada. Quanto mais inclinado, mais difícil",
+      "registo": "Remo com toalha"
+     },
+     {
+      "nome": "Dips entre duas cadeiras",
+      "series": "3 × 6–10",
+      "descanso": "90 s",
+      "notas": "Cadeiras estáveis, encostadas à parede",
+      "registo": "Dips"
+     },
+     {
+      "nome": "Ponte de glúteos a uma perna",
+      "series": "3 × 12 por perna",
+      "descanso": "60 s",
+      "notas": null,
+      "registo": "Ponte de glúteos a uma perna"
+     },
+     {
+      "nome": "Hollow hold",
+      "series": "3 × 20 s",
+      "descanso": "45 s",
+      "notas": "Deitado de costas, braços e pernas esticados e levantados",
+      "registo": "Hollow hold (s)"
+     }
+    ]
+   },
+   {
+    "id": "mobilidade-a",
+    "nome": "Mobilidade A",
+    "dia": "Quinta",
+    "tipo": "mobilidade",
+    "chaves": [
+     "Mobilidade A"
+    ],
+    "rotina": "A",
+    "exercicios": [
+     {
+      "nome": "Mobilidade A (ancas e pernas)",
+      "series": "~20 min",
+      "descanso": "—",
+      "notas": "Ver rotina de mobilidade. Ténis às 18h",
+      "registo": "Mobilidade A (ancas e pernas)"
+     }
+    ]
+   },
+   {
+    "id": "mobilidade-b",
+    "nome": "Mobilidade B",
+    "dia": "Sexta",
+    "tipo": "mobilidade",
+    "chaves": [
+     "Mobilidade B"
+    ],
+    "rotina": "B",
+    "exercicios": [
+     {
+      "nome": "Mobilidade B (costas, ombros, postura)",
+      "series": "~20 min",
+      "descanso": "—",
+      "notas": "Ver rotina de mobilidade. Ténis às 19h",
+      "registo": "Mobilidade B (costas, ombros, postura)"
+     }
+    ]
+   },
+   {
+    "id": "forca-c",
+    "nome": "Força C",
+    "dia": "Sábado",
+    "tipo": "forca",
+    "chaves": [
+     "Força C"
+    ],
+    "exercicios": [
+     {
+      "nome": "Flexões com pausa em baixo",
+      "series": "4 × 6–10",
+      "descanso": "90 s",
+      "notas": "2 s parado em baixo",
+      "registo": "Flexões com pausa"
+     },
+     {
+      "nome": "Agachamento com mochila",
+      "series": "4 × 12–15",
+      "descanso": "90 s",
+      "notas": "Mochila com livros à frente do peito",
+      "registo": "Agachamento com mochila"
+     },
+     {
+      "nome": "Remo com toalha a um braço",
+      "series": "3 × 8–12 por braço",
+      "descanso": "60 s",
+      "notas": "Mesma toalha na porta, um braço de cada vez. Mais difícil: pés mais perto da porta",
+      "registo": "Remo com toalha a um braço"
+     },
+     {
+      "nome": "Elevação de gémeos a uma perna",
+      "series": "3 × 15 por perna",
+      "descanso": "45 s",
+      "notas": "Num degrau",
+      "registo": "Elevação de gémeos"
+     },
+     {
+      "nome": "Superman",
+      "series": "3 × 12",
+      "descanso": "45 s",
+      "notas": "Deitado de barriga, levantar braços e pernas",
+      "registo": "Superman"
+     },
+     {
+      "nome": "Prancha",
+      "series": "3 × 45 s",
+      "descanso": "45 s",
+      "notas": null,
+      "registo": "Prancha (s)"
+     }
+    ]
+   },
+   {
+    "id": "caminhada",
+    "nome": "Caminhada",
+    "dia": "Domingo",
+    "tipo": "corrida",
+    "chaves": [
+     "Caminhada"
+    ],
+    "exercicios": [
+     {
+      "nome": "Caminhada",
+      "series": "30 min",
+      "descanso": "—",
+      "notas": "Ao ar livre, de manhã",
+      "registo": "Caminhada"
+     }
+    ]
+   }
+  ],
+  "goals": [
+   {
+    "id": "forca",
+    "nome": "Força",
+    "desce": false,
+    "objetivos": [
+     {
+      "id": "flexoes",
+      "texto": "60 flexões seguidas",
+      "meta": 60,
+      "unidade": "reps"
+     },
+     {
+      "id": "flexao-1braco",
+      "texto": "5 flexões a um braço por lado",
+      "meta": 5,
+      "unidade": "reps"
+     },
+     {
+      "id": "remos",
+      "texto": "25 remos com toalha na porta seguidos",
+      "meta": 25,
+      "unidade": "reps"
+     },
+     {
+      "id": "pike",
+      "texto": "15 pike push-ups com pés elevados",
+      "meta": 15,
+      "unidade": "reps"
+     },
+     {
+      "id": "pistol",
+      "texto": "10 pistol squats por perna",
+      "meta": 10,
+      "unidade": "reps"
+     },
+     {
+      "id": "dips",
+      "texto": "25 dips",
+      "meta": 25,
+      "unidade": "reps"
+     },
+     {
+      "id": "prancha",
+      "texto": "Prancha 3 min",
+      "meta": 180,
+      "unidade": "s"
+     },
+     {
+      "id": "hollow",
+      "texto": "Hollow 60 s",
+      "meta": 60,
+      "unidade": "s"
+     }
+    ]
+   },
+   {
+    "id": "corrida",
+    "nome": "Corrida",
+    "desce": false,
+    "objetivos": [
+     {
+      "id": "5k",
+      "texto": "5 km em menos de 21 min",
+      "meta": 21,
+      "unidade": "min",
+      "menosMelhor": true
+     },
+     {
+      "id": "10k",
+      "texto": "10 km em menos de 48 min",
+      "meta": 48,
+      "unidade": "min",
+      "menosMelhor": true
+     },
+     {
+      "id": "meia",
+      "texto": "Completar uma meia maratona",
+      "meta": 21.1,
+      "unidade": "km"
+     }
+    ]
+   },
+   {
+    "id": "mobilidade",
+    "nome": "Mobilidade",
+    "desce": false,
+    "objetivos": [
+     {
+      "id": "dedos",
+      "texto": "Passar 10 cm dos dedos dos pés",
+      "meta": 10,
+      "unidade": "cm",
+      "teste": "dedos"
+     },
+     {
+      "id": "agachamento",
+      "texto": "Agachamento profundo 5 min",
+      "meta": 300,
+      "unidade": "s",
+      "teste": "agachamento"
+     },
+     {
+      "id": "ponte",
+      "texto": "Ponte completa 30 s",
+      "meta": 30,
+      "unidade": "s",
+      "teste": "ponte"
+     },
+     {
+      "id": "maos",
+      "texto": "Mãos sobrepostas atrás das costas",
+      "meta": null,
+      "unidade": "cm",
+      "teste": "maos",
+      "menosMelhor": true,
+      "porDefinir": "meta em cm (negativo = sobrepõem)"
+     },
+     {
+      "id": "wallangel",
+      "texto": "Wall angel completo",
+      "meta": 1,
+      "unidade": "sim/não",
+      "teste": "wallangel"
+     },
+     {
+      "id": "joelho",
+      "texto": "Joelho à parede 12 cm",
+      "meta": 12,
+      "unidade": "cm",
+      "teste": "joelho"
+     }
+    ]
+   },
+   {
+    "id": "corpo",
+    "nome": "Corpo",
+    "desce": false,
+    "porCalibrar": true,
+    "objetivos": [],
+    "texto": "Sem peso-alvo: área \"por calibrar\" até definir uma faixa. Não premiar subida de peso sem manter a força"
+   },
+   {
+    "id": "disciplina",
+    "nome": "Disciplina",
+    "desce": true,
+    "objetivos": [
+     {
+      "id": "dias80",
+      "texto": "90 dias seguidos com pelo menos 80% da checklist",
+      "meta": 90,
+      "unidade": "dias"
+     }
+    ]
+   },
+   {
+    "id": "estudo",
+    "nome": "Estudo poker",
+    "desce": false,
+    "objetivos": [
+     {
+      "id": "horas",
+      "texto": "25 h por mês durante 3 meses seguidos",
+      "meta": 3,
+      "unidade": "meses",
+      "horasMes": 25
+     }
+    ]
+   },
+   {
+    "id": "social",
+    "nome": "Social",
+    "desce": true,
+    "objetivos": [
+     {
+      "id": "atempo",
+      "texto": "Todas as pessoas contactadas a tempo durante 3 meses",
+      "meta": 3,
+      "unidade": "meses"
+     }
+    ]
+   }
+  ],
+  "mobility": [
+   {
+    "id": "rotinas",
+    "regras": [
+     "Alonga até sentir tensão, nunca dor. Sem balanços, respiração lenta.",
+     "Sobe de fase a cada 2 semanas. Se uma fase ainda custa muito, fica nela mais 2."
+    ],
+    "rotinas": {
+     "A": "A – Quinta (ancas e pernas)",
+     "B": "B – Sexta (costas, ombros, postura)",
+     "DP": "Diária – antes do poker (5 min)",
+     "DD": "Diária – antes de dormir (5 min)"
+    },
+    "exercicios": [
+     {
+      "rotina": "A",
+      "nome": "Gato-vaca",
+      "fases": [
+       "10",
+       "10",
+       "12",
+       "12"
+      ],
+      "como": "De quatro, arredondar e arquear as costas devagar, com a respiração"
+     },
+     {
+      "rotina": "A",
+      "nome": "90/90 de anca (trocas)",
+      "fases": [
+       "6 por lado",
+       "8 por lado",
+       "10 por lado",
+       "10 sem mãos no chão"
+      ],
+      "como": "Sentado, joelhos a 90°, rodar as pernas de um lado para o outro"
+     },
+     {
+      "rotina": "A",
+      "nome": "Couch stretch (flexor da anca)",
+      "fases": [
+       "30 s por lado",
+       "45 s por lado",
+       "60 s por lado",
+       "90 s, tronco direito"
+      ],
+      "como": "Joelho de trás encostado ao sofá ou parede, apertar o glúteo. Contraria as horas sentado"
+     },
+     {
+      "rotina": "A",
+      "nome": "World's greatest stretch",
+      "fases": [
+       "4 por lado",
+       "5 por lado",
+       "6 por lado",
+       "6 com 3 s de pausa"
+      ],
+      "como": "Lunge, cotovelo ao chão junto ao pé da frente, depois rodar o braço para o teto"
+     },
+     {
+      "rotina": "A",
+      "nome": "Agachamento profundo parado",
+      "fases": [
+       "2 × 20 s",
+       "2 × 40 s",
+       "2 × 60 s",
+       "2 min no total"
+      ],
+      "como": "Calcanhares no chão, peito alto. No início segura-te a uma porta"
+     },
+     {
+      "rotina": "A",
+      "nome": "Posterior da coxa com toalha",
+      "fases": [
+       "30 s por perna",
+       "45 s por perna",
+       "60 s por perna",
+       "60 s, puxar os dedos"
+      ],
+      "como": "Deitado, perna esticada para cima com uma toalha no pé"
+     },
+     {
+      "rotina": "A",
+      "nome": "Joelho à parede (tornozelo)",
+      "fases": [
+       "10 por lado",
+       "12 por lado",
+       "15 por lado",
+       "15, pé mais longe"
+      ],
+      "como": "Calcanhar sempre no chão, levar o joelho a tocar na parede"
+     },
+     {
+      "rotina": "B",
+      "nome": "Wall angels",
+      "fases": [
+       "8",
+       "10",
+       "12",
+       "12 lentos"
+      ],
+      "como": "Costas, cabeça e braços encostados à parede, subir e descer os braços"
+     },
+     {
+      "rotina": "B",
+      "nome": "Rotação torácica (livro aberto)",
+      "fases": [
+       "6 por lado",
+       "8 por lado",
+       "10 por lado",
+       "10 com 3 s de pausa"
+      ],
+      "como": "Deitado de lado, joelhos dobrados, abrir o braço de cima para o outro lado"
+     },
+     {
+      "rotina": "B",
+      "nome": "Alongamento do peito na porta",
+      "fases": [
+       "30 s por lado",
+       "45 s por lado",
+       "60 s por lado",
+       "60 s, braço mais alto"
+      ],
+      "como": "Antebraço na ombreira, avançar o peito"
+     },
+     {
+      "rotina": "B",
+      "nome": "Thread the needle",
+      "fases": [
+       "5 por lado",
+       "6 por lado",
+       "8 por lado",
+       "8 com pausa"
+      ],
+      "como": "De quatro, passar um braço por baixo do corpo e rodar"
+     },
+     {
+      "rotina": "B",
+      "nome": "Chin tucks",
+      "fases": [
+       "10",
+       "12",
+       "15",
+       "15 com 3 s"
+      ],
+      "como": "Puxar o queixo para trás, pescoço comprido"
+     },
+     {
+      "rotina": "B",
+      "nome": "Y-T-W deitado de barriga",
+      "fases": [
+       "1 × 6 de cada",
+       "2 × 6 de cada",
+       "2 × 8 de cada",
+       "3 × 8 de cada"
+      ],
+      "como": "Braços em Y, T e W, polegares para cima, apertar as omoplatas. Dá força à postura"
+     },
+     {
+      "rotina": "B",
+      "nome": "Posição da criança com alcance lateral",
+      "fases": [
+       "30 s por lado",
+       "45 s por lado",
+       "60 s por lado",
+       "60 s por lado"
+      ],
+      "como": "Sentado nos calcanhares, braços esticados para um lado"
+     },
+     {
+      "rotina": "DP",
+      "nome": "Chin tucks",
+      "fases": [
+       "10",
+       "10",
+       "10",
+       "10"
+      ],
+      "como": "Contra o pescoço para a frente ao ecrã"
+     },
+     {
+      "rotina": "DP",
+      "nome": "Couch stretch",
+      "fases": [
+       "30 s por lado",
+       "30 s por lado",
+       "45 s por lado",
+       "45 s por lado"
+      ],
+      "como": null
+     },
+     {
+      "rotina": "DP",
+      "nome": "Extensão torácica na cadeira",
+      "fases": [
+       "8",
+       "8",
+       "10",
+       "10"
+      ],
+      "como": "Mãos atrás da cabeça, arquear para trás por cima do encosto"
+     },
+     {
+      "rotina": "DP",
+      "nome": "Agachamento profundo",
+      "fases": [
+       "30 s",
+       "30 s",
+       "45 s",
+       "60 s"
+      ],
+      "como": null
+     },
+     {
+      "rotina": "DD",
+      "nome": "Posição da criança",
+      "fases": [
+       "1 min",
+       "1 min",
+       "1 min",
+       "1 min"
+      ],
+      "como": "Calma, respiração lenta"
+     },
+     {
+      "rotina": "DD",
+      "nome": "Torção deitado",
+      "fases": [
+       "30 s por lado",
+       "30 s por lado",
+       "45 s por lado",
+       "45 s por lado"
+      ],
+      "como": "Deitado de costas, joelhos para um lado, olhar para o outro"
+     },
+     {
+      "rotina": "DD",
+      "nome": "Pernas na parede",
+      "fases": [
+       "2 min",
+       "2 min",
+       "2 min",
+       "3 min"
+      ],
+      "como": "Ajuda a acalmar antes de dormir"
+     }
+    ],
+    "testes": [
+     {
+      "id": "dedos",
+      "nome": "Dedos aos pés",
+      "como": "De pé, pernas esticadas: cm que faltam (−) ou que passam (+)",
+      "unidade": "cm"
+     },
+     {
+      "id": "agachamento",
+      "nome": "Agachamento profundo",
+      "como": "Segundos com os calcanhares no chão",
+      "unidade": "s"
+     },
+     {
+      "id": "joelho",
+      "nome": "Joelho à parede",
+      "como": "cm entre o dedo grande e a parede (lado pior)",
+      "unidade": "cm"
+     },
+     {
+      "id": "maos",
+      "nome": "Mãos atrás das costas",
+      "como": "cm entre os dedos, uma mão por cima e outra por baixo (lado pior); negativo = sobrepõem",
+      "unidade": "cm"
+     },
+     {
+      "id": "wallangel",
+      "nome": "Wall angel",
+      "como": "Mãos e cotovelos ficam na parede? (sim/não)",
+      "unidade": "sim/não"
+     },
+     {
+      "id": "ponte",
+      "nome": "Ponte com braços esticados",
+      "como": "Segundos",
+      "unidade": "s"
+     }
+    ],
+    "testesQuando": "De 2 em 2 semanas ao domingo"
+   }
+  ],
+  "people": [
+   {
+    "id": "p1",
+    "nome": "Pessoa A",
+    "cadaDias": 7,
+    "ultimo": null,
+    "notas": null
+   }
+  ]
+ }
+}

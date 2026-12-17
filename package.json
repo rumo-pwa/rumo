@@ -1,0 +1,14 @@
+{
+  "name": "rumo",
+  "private": true,
+  "type": "module",
+  "description": "Rumo: app pessoal (PWA sem build). As dependências são só para os testes.",
+  "scripts": {
+    "test": "node tests/logic.test.mjs && node tests/db.test.mjs && node tests/levels.test.mjs && node tests/anim.test.mjs && node tests/rail.test.mjs",
+    "test:e2e": "python3 tests/e2e.py"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.0.0",
+    "xlsx": "0.18.5"
+  }
+}

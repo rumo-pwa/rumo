@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="robots" content="noindex">
+  <title>Rumo</title>
+  <meta name="claude:search" content="Aplicação pessoal de plano diário que funciona offline: horário do dia, checklist com percentagem e dias seguidos, estudo e treino do dia, e calendário. Tema escuro, pensada para telemóvel. Parecida com um planeador de hábitos.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <script src="version.js"></script>
+  <script src="config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="banner" hidden></div>
+  <main id="view" aria-live="polite"><p class="loading">A abrir…</p></main>
+  <nav id="tabs" hidden></nav>
+  <div id="toast" hidden></div>
+  <input type="file" id="file" accept="application/json,.json" hidden>
+</body>
+</html>
