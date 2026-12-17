@@ -805,6 +805,9 @@ async function doImport(obj) {
   if (!(await ask(msg, { ok: obj.kind === 'backup' ? 'Restaurar' : 'Importar' }))) return;
   try {
     await DB.applyImport(S.db, obj, indexedDB);
+    // um erro de cópia guardado dentro da própria cópia já não diz respeito a este aparelho
+    const g = obj.kind === 'backup' && await DB.get(S.db, 'meta', 'google');
+    if (g?.driveError) { delete g.driveError; delete g.driveErrorAt; await DB.put(S.db, 'meta', g); }
   } catch (e) { return toast(`Não importou: ${e.message}`, null, null, 6000); }
   await loadAll();
   await refreshPersist(true);
