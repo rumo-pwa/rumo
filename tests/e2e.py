@@ -78,6 +78,7 @@ async def main():
         await page.clock.install(time=datetime.datetime(2027, 12, 18, 15, 40))
         await page.goto(URL)
         await page.wait_for_selector('#seedSite:not([hidden])')
+        ok(await page.locator('#seedSite').is_visible(), 'botão do plano visível quando o ficheiro existe')
         try: await page.screenshot(path=f'{SHOTS}/0-boasvindas.png', timeout=10000)
         except Exception: print('aviso: captura do ecrã inicial falhou (só a imagem, não é uma verificação)')
         await page.click('#seedSite'); await page.click('.modal [data-r="1"]')
@@ -278,6 +279,9 @@ async def main():
         ctx3 = await b.new_context(viewport={'width': 400, 'height': 860}); await google_routes(ctx3)
         p3 = await ctx3.new_page(); await p3.clock.install(time=datetime.datetime(2027, 12, 18, 16, 0))
         await p3.goto(URL); await p3.wait_for_selector('#impDrive')
+        await p3.route('**/plano-inicial.json', lambda r: r.fulfill(status=404, body='nao'))
+        await p3.reload(); await p3.wait_for_selector('#impDrive'); await p3.wait_for_timeout(500)
+        ok(not await p3.locator('#seedSite').is_visible(), 'sem o ficheiro do plano, o botão não aparece (como no GitHub Pages)')
         await p3.wait_for_function('navigator.serviceWorker.controller !== null')  # a 1.ª instalação já não recarrega a página
         await p3.click('#impDrive'); await p3.wait_for_selector('#askIn'); await p3.fill('#askIn', '1'); await p3.click('.modal [data-r="1"]')
         await p3.wait_for_selector('.modal:has-text("Restaurar")'); await p3.click('.modal [data-r="1"]')

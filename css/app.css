@@ -4,6 +4,7 @@
   --green: #2ee06f; --lime: #b6ff3b; --orange: #ff9f0a; --blue: #4aa8ff; --red: #ff5a52;
   color-scheme: dark;
 }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; min-width: 0; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, Roboto, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
 body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); overflow-x: clip; }
